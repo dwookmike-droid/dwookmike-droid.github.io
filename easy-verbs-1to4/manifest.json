@@ -1,0 +1,11 @@
+{
+ "pages": 40,
+ "audio_fast": 194,
+ "audio_slow": 194,
+ "fonts": {
+  "NotoSansKR-400.woff2": 63828,
+  "NotoSansKR-700.woff2": 65224,
+  "NotoSerifKR-700.woff2": 130456
+ },
+ "total_bytes": 10425784
+}

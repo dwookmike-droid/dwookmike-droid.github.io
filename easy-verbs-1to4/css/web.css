@@ -1,0 +1,90 @@
+/* ── 웹북 껍데기 ───────────────────────────────────────────────
+   책 안 디자인(book.css: 크림·차콜·테라코타)은 EPUB과 그대로 두고,
+   화면 틀·쪽 넘기기·목차 서랍·터치 버튼만 웹용으로 얹는다. */
+:root { --wb-desk:#E6DCCB; --wb-paper:#FFFDF8; --wb-ink:#1E1B18; --wb-terra:#8B3A2B; --wb-top-h:52px; --wb-bot-h:58px; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { background: var(--wb-desk); }
+body { font-size: 16px; min-height: 100vh; -webkit-tap-highlight-color: transparent; }
+@media (min-width: 760px) { body { font-size: 18px; } }
+
+#book { max-width: 780px; margin: 0 auto; padding: calc(var(--wb-top-h) + env(safe-area-inset-top, 0px) + 8px) 0 calc(var(--wb-bot-h) + env(safe-area-inset-bottom, 0px)); }
+section.page { display: none; background: var(--wb-paper); padding: 0.9em 0.95em 1.6em; scroll-margin-top: calc(var(--wb-top-h) + env(safe-area-inset-top, 0px) + 8px); }
+section.page.active { display: block; }
+section.coverpage { padding: 0; }
+section.coverpage img { display: block; width: 100%; height: auto; }
+@media (min-width: 780px) {
+  #book { padding-top: calc(var(--wb-top-h) + env(safe-area-inset-top, 0px) + 16px); }
+  section.page { border-radius: 14px; padding: 1.4em 1.9em 1.9em; margin: 0 12px 28px; box-shadow: 0 2px 20px rgba(30,27,24,.14); }
+  section.coverpage { overflow: hidden; }
+}
+
+/* 상단 바 */
+.wb-top { position: fixed; top: 0; left: 0; right: 0; z-index: 40; box-sizing: border-box; height: calc(var(--wb-top-h) + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 6px 0; display: flex; align-items: center; gap: 4px; background: rgba(30,27,24,.97); color: #F4EDE0; }
+.wb-btn { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: #F4EDE0; font-family: 'NS', sans-serif; font-size: 14px; min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; touch-action: manipulation; }
+.wb-btn:active { background: rgba(255,255,255,.14); }
+.wb-burger { font-size: 17px; line-height: 1; }
+.wb-brand { flex: 1; min-width: 0; font-family: 'NSerif', serif; font-weight: 700; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wb-brand-sub { font-family: 'NS', sans-serif; font-weight: 400; font-size: 11px; color: #C9BFAE; margin-left: 4px; }
+.wb-count { font-size: 13px; color: #C9BFAE; white-space: nowrap; padding-right: 8px; font-variant-numeric: tabular-nums; }
+.wb-count b { color: #F4EDE0; font-size: 15px; }
+
+/* 하단 바 */
+.wb-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(30,27,24,.97); color: #F4EDE0; padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px)); min-height: calc(var(--wb-bot-h) + env(safe-area-inset-bottom, 0px)); }
+.wb-navbtn { appearance: none; -webkit-appearance: none; background: rgba(255,255,255,.09); border: 0; color: #F4EDE0; font-family: 'NS', sans-serif; font-weight: 700; font-size: 14px; min-height: 44px; min-width: 86px; padding: 0 14px; border-radius: 12px; cursor: pointer; touch-action: manipulation; }
+.wb-navbtn:active { background: rgba(255,255,255,.2); }
+.wb-navbtn:disabled { opacity: .28; }
+.wb-here { flex: 1; min-width: 0; text-align: center; font-size: 12px; color: #C9BFAE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 목차 서랍 */
+.wb-scrim { position: fixed; inset: 0; background: rgba(15,13,10,.55); opacity: 0; pointer-events: none; transition: opacity .18s ease-out; z-index: 50; }
+.wb-scrim.open { opacity: 1; pointer-events: auto; }
+.wb-drawer { position: fixed; top: 0; bottom: 0; left: 0; width: min(88vw, 400px); background: var(--wb-paper); z-index: 60; transform: translateX(-103%); transition: transform .22s ease-out; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 6px 0 28px rgba(0,0,0,.25); }
+.wb-drawer.open { transform: translateX(0); }
+.wb-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 6px 18px; border-bottom: 1.4px solid var(--wb-ink); }
+.wb-drawer-head b { font-family: 'NSerif', serif; font-size: 19px; }
+.wb-close { appearance: none; -webkit-appearance: none; background: #F1EADD; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 17px; color: #1E1B18; cursor: pointer; touch-action: manipulation; }
+.wb-toc { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 0 20px; }
+.wb-toc a { display: flex; align-items: center; min-height: 44px; padding: 4px 18px; color: #1E1B18; text-decoration: none; font-size: 14px; line-height: 1.35; border-bottom: 1px solid #EFE7D8; }
+.wb-toc a .n { font-family: 'NSerif', serif; font-weight: 700; color: #8B3A2B; width: 2.1em; flex: none; font-size: 12px; }
+.wb-toc a.head { font-family: 'NSerif', serif; font-weight: 700; font-size: 15px; color: #8B3A2B; border-top: 1.2px solid #E4DBCD; padding-top: 8px; }
+.wb-toc a.sub { padding-left: 32px; font-size: 13.5px; color: #3A342D; }
+.wb-toc a.current { background: #F7F3EA; box-shadow: inset 3px 0 0 #8B3A2B; }
+.wb-toc a:active { background: #EFE8DB; }
+
+/* 문장 버튼 (손가락으로 누르기 편하게 36px 이상) */
+.play-pair { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; margin: 0 6px 2px 0; }
+.spk-btn { font-size: 12px; min-height: 36px; min-width: 38px; padding: 0 9px; line-height: 1.05; touch-action: manipulation; }
+.spk-btn:active { transform: scale(.96); }
+.spk-btn.playing { box-shadow: 0 0 0 2px rgba(139,58,43,.35); }
+
+/* YouTube 임베드 */
+.ytbtn { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 0; background: #8B3A2B; color: #fff !important; font-family: 'NS', sans-serif; font-weight: 700; font-size: 12.5px; line-height: 1.15; cursor: pointer; text-decoration: none !important; touch-action: manipulation; }
+.ytbtn:active { transform: scale(.97); }
+.ytbtn .ytwhen { font-weight: 400; opacity: .92; font-size: .93em; white-space: nowrap; }
+.ytbtn.limited { background: #5F574D; }
+.ytbtn.retry, .ytbtn.alt { background: #F7F3EA; color: #8B3A2B !important; border: 1px solid #D9C3AA; }
+.ytlimited { display: inline-flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.ytbox { margin: .55em 0 .3em; }
+.ytframe { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+.ytframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ytmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 12px; color: #5F574D; }
+.ytmeta .ytnow { flex: 1; min-width: 110px; }
+.ytmeta a { color: #8B3A2B; font-weight: 700; }
+.ytclose { appearance: none; -webkit-appearance: none; background: #F1EADD; border: 0; border-radius: 999px; min-height: 36px; padding: 0 12px; font-family: 'NS', sans-serif; font-size: 12px; font-weight: 700; color: #1E1B18; cursor: pointer; touch-action: manipulation; }
+
+.wb-toast { position: fixed; left: 50%; bottom: calc(var(--wb-bot-h) + env(safe-area-inset-bottom, 0px) + 14px); transform: translateX(-50%) translateY(8px); background: rgba(30,27,24,.94); color: #fff; font-size: 13px; padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 70; max-width: 86vw; text-align: center; }
+.wb-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* 좁은 화면: 패턴 표를 '틀 + 의미 → 아래에 예문' 두 줄 구조로 펼쳐 예문·버튼이 넓게 보이게 */
+@media (max-width: 480px) {
+  .pat .pr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 2px; }
+  .pat .p { grid-column: 1; grid-row: 1; }
+  .pat .m { grid-column: 2; grid-row: 1; text-align: right; }
+  .pat .e { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* 좁은 화면: 책 안 표가 화면 밖으로 넘치지 않게 */
+section.page { overflow-x: auto; }
+section.page table { max-width: 100%; }
+.song, .trow, .ytbox { scroll-margin-top: calc(var(--wb-top-h) + env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 380px) { body { font-size: 15px; } }
